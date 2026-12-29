@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "choice": {
+      "type": "string"
+    },
+    "seconds": {
+      "type": "integer"
+    },
+    "recall": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "motive": {
+      "type": "string"
+    },
+    "followUp": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "choice",
+    "seconds",
+    "recall",
+    "intent",
+    "motive",
+    "followUp",
+    "message"
+  ],
+  "additionalProperties": false
+}

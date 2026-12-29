@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "choice": {
+      "type": "string"
+    },
+    "seconds": {
+      "type": "integer"
+    },
+    "recall": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "choice",
+    "seconds",
+    "recall"
+  ],
+  "additionalProperties": false
+}

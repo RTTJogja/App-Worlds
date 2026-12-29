@@ -1,0 +1,39 @@
+{
+  "name": "app-worlds",
+  "version": "0.1.0",
+  "description": "Living, persistent multi-agent worlds that use real web and mobile apps with personal SOUL.md identities, private memory, synchronized video replay, and pluggable world physics.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "app-worlds": "./bin/app-worlds.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/core/index.mjs",
+    "./providers": "./src/providers/index.mjs",
+    "./surfaces": "./src/surfaces/index.mjs",
+    "./physics": "./src/physics/index.mjs",
+    "./viewer": "./src/viewer/server.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "privacy-check": "node scripts/privacy-check.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "qa",
+    "simulation",
+    "playwright",
+    "browser-automation",
+    "multi-agent",
+    "soul-md",
+    "video-replay"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RTTJogja/App-Worlds.git"
+  }
+}

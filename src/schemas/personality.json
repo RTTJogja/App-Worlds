@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "life": {
+      "type": "string"
+    },
+    "tradeoffs": {
+      "type": "string"
+    },
+    "routine": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "life",
+    "tradeoffs",
+    "routine",
+    "voice"
+  ],
+  "additionalProperties": false
+}

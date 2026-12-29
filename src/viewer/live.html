@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App Worlds</title>
+<style>
+:root{--ink:#152d27;--dim:#526a63;--bg:#f6f8f6;--paper:white;--soft:#e7f3ec;--line:#d8e2db;--pine:#006852;--accent:#143e32}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{margin:auto;max-width:1440px;padding:0 clamp(14px,3vw,48px) 42px}
+header,.row,nav,.control,.setup,label,.wrap{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+nav{gap:3px}button,input,select{color:inherit;font:inherit}button,select{border:0;border-radius:8px;background:transparent;cursor:pointer;font-weight:550;padding:8px 12px}
+button:hover,button[aria-pressed=true]{background:var(--soft);color:var(--pine)}button:disabled{opacity:.55;cursor:default}
+.brand{font-size:19px;letter-spacing:-.6px;font-weight:640;display:flex;align-items:center;gap:8px}
+.brand span{font-weight:400;color:var(--dim)}.brand svg{color:var(--pine)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2vw,29px);letter-spacing:-.8px}h2{font-size:17px;letter-spacing:-.36px}h3{font-size:14px}
+.weak,small{color:var(--dim);font-size:12px}.mono,.badge{font:12px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.badge{padding:5px 9px;border-radius:6px;background:var(--soft);color:var(--pine)}
+.setup{flex-wrap:wrap;margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{font-weight:550;flex:1;min-width:145px}.setup select,input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);min-width:55px}input[type=range]{padding:0;border:none;accent-color:var(--pine)}
+.setup select{font-weight:500;min-width:0}.setup label:has(select){flex:1.6;min-width:min(300px,100%)}
+.main,.main:hover{background:var(--accent);color:#fff;padding:11px 22px}
+#status{margin:12px 0}.notice{font-size:13px;color:#965027;padding:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:14px;margin:14px 0 22px}
+.tile{border-radius:14px;background:var(--paper);border:1px solid var(--line);overflow:hidden;min-width:0}
+.tile .row,.foot{padding:11px 14px}.foot{font-size:13px}.face{display:grid;place-items:center;border-radius:50%;width:33px;height:33px;font-weight:650;background:#c8ead8;color:#185940}
+.role-alt{background:#ffe1c5;color:#833710}.role-staff{background:#e3dbff;color:#494089}
+.screen{display:flex;align-items:center;justify-content:center;height:clamp(310px,45vh,570px);background:#e5eee9;background-image:radial-gradient(#09352d20 .8px,transparent .9px);background-size:9px 9px;padding:8px;position:relative}
+img,video{display:block;max-width:100%;max-height:100%;border-radius:7px;box-shadow:0 2px 9px #13261a20;object-fit:contain}
+video{width:100%;height:100%;background:#172a24}
+.gap{position:absolute;inset:0;display:grid;place-items:center;background:#132d28;color:#eee;font-size:12px;text-align:center;padding:20px}
+[hidden]{display:none!important}.focus{grid-template-columns:1fr}.focus .screen{height:65vh}
+.event{display:grid;width:100%;text-align:left;grid-template-columns:85px 74px 1fr auto;align-items:center;gap:10px;padding:11px 3px;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+.wrap{flex-wrap:wrap}.list{width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);border-radius:0}.list:hover{color:var(--pine)}
+a{color:var(--pine);font-size:13px;text-underline-offset:3px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--pine);font-weight:550;font-size:13px}.info{padding:12px 14px;border-top:1px solid var(--line)}.info p{padding-top:6px;font-size:12px}
+#transport{margin:16px 0;padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+progress{width:100%;height:5px;accent-color:var(--pine)}#downloads{margin-bottom:15px}#events{margin-top:10px}
+@media(max-width:880px){.grid:not(.focus){grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr))}.screen{height:340px}}
+@media(max-width:530px){.setup{gap:10px}.setup label{min-width:100%}.main{width:100%}.screen{height:410px}.event{grid-template-columns:62px 58px 1fr;gap:5px}.event small{grid-column:3}.mono{font-size:11px}header{gap:5px}nav button{padding:7px}.brand{font-size:16px}}
+.gap img{height:calc(100% - 35px);position:absolute;top:0}.gap span{position:absolute;bottom:7px}.event:disabled{opacity:1;color:var(--ink)}
+#chapters{gap:6px;margin:8px 0 14px}#chapters:empty{display:none}#chapters button{background:#e2efe8;color:#145643;font-size:13px}#chapters button:hover{background:#cde3d7}.event span{overflow-wrap:anywhere}.event small{max-width:28ch}.scope{padding:10px 0;max-width:95ch}
+.perspective{padding:12px 14px 6px;border-top:1px solid var(--line);min-height:116px;background:#f6fbf8;overflow-wrap:anywhere}
+.perspective strong{display:block;font-size:14px;margin:4px 0;line-height:1.35}
+.perspective p{font-size:13px;margin-bottom:5px;color:#38564e}
+.perspective small,.soul b{font-size:11px;color:var(--pine);letter-spacing:.03em}
+.soul p{line-height:1.55;font-size:13px}.soul b{display:block;margin-top:9px}
+.event span small{display:block;font-size:13px;max-width:70ch;font-family:inherit;line-height:1.45}
+.event strong{align-self:start}.event{align-items:baseline}.foot{color:var(--dim);font-size:12px}
+@media(min-width:1200px){.grid:has(article:nth-child(5)):not(.focus){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stage:not(:empty){font-size:12px;font-weight:600;padding:6px 14px;background:var(--soft);color:var(--pine)}
+#desk{background:#143e32;color:#fafcf7;border-radius:14px;padding:16px;margin:10px 0 18px}
+#desk small{color:#bbd9cf}#desk .badge{background:#31594d;color:#d4ffeb}
+#notes{display:flex;gap:10px;overflow:auto;margin-top:12px;scroll-snap-type:x proximity}
+#notes button{flex:1 0 min(310px,85%);text-align:left;display:flex;flex-direction:column;gap:5px;background:#ffffff0b;border:1px solid #ffffff26;font-size:13px;scroll-snap-align:start}
+#notes button:hover{color:white;background:#ffffff18}#notes button:first-child{background:#e6f5e9;color:#143e32}
+#notes button:first-child small{color:#3a6758}
+#notes button span{font-weight:400;overflow-wrap:anywhere}
+#cases{margin-top:10px;gap:6px}
+#cases button{padding:4px 10px;font-size:12px;border:1px solid #ffffff35}
+#notes a{display:block;color:inherit;text-decoration:none;min-width:min(310px,85%);font-size:13px;border:1px dashed #a5cfc5;border-radius:8px;padding:10px;scroll-snap-align:start}
+#notes a:hover{background:#ffffff12}#notes a b,#notes a span{display:block;margin-top:4px}
+#storage{flex-basis:100%;font-variant-numeric:tabular-nums}#storage.low{color:#965027;font-weight:600}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2Q2 12 12 22Q22 12 12 2M4 6Q12 10 20 6M4 18Q12 14 20 18"/></svg><strong id="brandName">App Worlds</strong></div><nav><button id="world">World</button><button id="archive">Archive</button></nav></header>
+<section id="library" hidden></section><section id="watch">
+<div class="row"><h1 id="title">App Worlds</h1><span class="badge" id="state">Connecting</span></div>
+<div class="weak"><span id="providers">Subscription sessions</span> · <span id="subtitle">Real app sessions · persistent SOUL.md identities · private memory</span></div>
+<form class="setup" id="setup" hidden><label>People<input name="population" type="number" min="1" value="3" required></label><label>Minutes<input name="minutes" type="number" min="1" max="180" value="10" required></label><label>Subscription<select id="subscription" name="subscription">
+<option value="auto">Auto · mix providers</option>
+<option value="codex">Codex · ChatGPT</option>
+<option value="claude">Claude</option>
+<option value="agy">Antigravity</option>
+</select></label><button class="main">Start run</button><small id="storage" aria-live="polite"></small></form>
+<div id="error" class="notice" role="alert"></div>
+<div id="status"></div><progress hidden id="bar"></progress>
+<div id="transport" hidden><div class="row"><div class="control"><button id="play">Play</button><span class="mono" id="time"></span></div><button id="watched">Mark watched</button><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select></div><input id="seek" type="range" min="0" step="0.1" aria-label="Seek all tracks"></div>
+<div class="wrap" id="chapters"></div><section id="desk" hidden><div class="row"><h2 id="deskTitle">World desk</h2><small id="deskSubtitle">Local simulation · messages, reviews, scheduling and state</small><span class="badge" id="deskCount"></span></div><div id="cases" class="wrap"></div><div id="notes"></div></section><div id="tiles" class="grid"></div><div class="wrap" id="downloads"></div>
+<details class="info" id="recalls" hidden></details><div class="row"><h2>Activity</h2><span class="weak" id="tzLabel">UTC</span></div><div id="events"></div>
+</section></main><script src="/viewer.js"></script></body></html>
